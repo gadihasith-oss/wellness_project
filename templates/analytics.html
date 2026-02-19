@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Data Labels Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .chart-container {
+            width: 350px;
+            height: 350px;
+            margin: 20px auto;
+        }
+
+        .suggestion-box {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📊 Mood Distribution</h2>
+
+    <div class="chart-container">
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <hr>
+
+    <h3>🧠 Wellness Suggestion</h3>
+    <div class="suggestion-box">
+        {{ suggestion }}
+    </div>
+</div>
+
+<script>
+Chart.register(ChartDataLabels);
+
+const moodData = {{ mood_counts|safe }};
+
+new Chart(document.getElementById("pieChart"), {
+    type: "pie",
+    data: {
+        labels: [
+            "Very Sad",
+            "Sad",
+            "Neutral",
+            "Happy",
+            "Very Happy"
+        ],
+        datasets: [{
+            data: moodData,
+            backgroundColor: [
+                "#ff4d4d",
+                "#ff944d",
+                "#ffff66",
+                "#66ff66",
+                "#00cc66"
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            datalabels: {
+                color: "white",
+                font: {
+                    weight: "bold",
+                    size: 14
+                },
+                formatter: function(value, context) {
+                    let total = context.chart.data.datasets[0].data
+                        .reduce((a, b) => a + b, 0);
+
+                    if (total === 0) return "0%";
+
+                    let percentage = (value / total * 100).toFixed(1) + "%";
+                    return percentage;
+                }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

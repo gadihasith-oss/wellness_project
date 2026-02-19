@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Holistic Wellness</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(to right, #4CAF50, #81C784);
+            text-align: center;
+            color: white;
+        }
+        .container {
+            margin-top: 150px;
+        }
+        a {
+            text-decoration: none;
+            padding: 10px 20px;
+            background: white;
+            color: #4CAF50;
+            border-radius: 5px;
+            margin: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Holistic Wellness Journal</h1>
+        <p>Track your mood, sleep & personal growth.</p>
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    </div>
+</body>
+</html>

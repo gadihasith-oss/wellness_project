@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Journal Entry</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f9; }
+        .box {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        input, select, textarea {
+            width: 100%;
+            margin: 8px 0;
+            padding: 8px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Daily Journal</h2>
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Mood</label>
+        <select name="mood">
+            <option value="1">Very Sad</option>
+            <option value="2">Sad</option>
+            <option value="3">Neutral</option>
+            <option value="4">Happy</option>
+            <option value="5">Very Happy</option>
+        </select>
+
+        <label>Sleep Hours</label>
+        <input type="number" name="sleep">
+
+        <label>Stress Level</label>
+        <input type="number" name="stress" min="1" max="5">
+
+        <label>Gratitude</label>
+        <textarea name="gratitude"></textarea>
+
+        <label>Notes</label>
+        <textarea name="notes"></textarea>
+
+        <button type="submit">Save</button>
+    </form>
+</div>
+
+</body>
+</html>

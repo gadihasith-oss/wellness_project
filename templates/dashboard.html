@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f9; }
+        .container { width: 90%; margin: 30px auto; }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        a { text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Welcome, {{ request.user.username }}</h1>
+
+    <div class="card">
+        <h3>🔥 Streak: {{ streak }} days</h3>
+        <p>😊 Average Mood: {{ avg_mood }}</p>
+        <p>😴 Average Sleep: {{ avg_sleep }} hrs</p>
+    </div>
+
+    <a href="{% url 'journal' %}">Add Journal Entry</a> |
+    <a href="{% url 'analytics' %}">View Analytics</a>
+</div>
+
+</body>
+</html>
